@@ -8,6 +8,8 @@ MedBuddy 是一個慢性病照護 companion demo，展示病人端聊天/語音�
 
 This prototype runs locally without an OpenAI API key or GPU. The default `ASR_MODE=mock` path gives deterministic voice transcripts, seeded demo data, RAG/source-chip behavior, medication check-ins, doctor summaries, and caregiver views.
 
+For public prototype deployment, see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). The recommended challenge setup is Render/Railway for FastAPI backend plus Vercel for the Vite frontend.
+
 Prerequisites:
 
 - Python 3.10+
