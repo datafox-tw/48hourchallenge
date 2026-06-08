@@ -23,6 +23,63 @@ import "./styles.css";
 
 const SESSION_KEY = "medbuddy_session";
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
+const DEMO_SESSIONS = {
+  doctor: {
+    account: {
+      id: 1,
+      username: "doctor",
+      role: "doctor",
+      display_name: "王柏仁醫師",
+      patient_id: null,
+      doctor_id: 1
+    },
+    default_route: "/doctor"
+  },
+  tcm: {
+    account: {
+      id: 4,
+      username: "tcm",
+      role: "doctor",
+      display_name: "林映竹中醫師",
+      patient_id: null,
+      doctor_id: 2
+    },
+    default_route: "/doctor"
+  },
+  patient: {
+    account: {
+      id: 2,
+      username: "patient",
+      role: "patient",
+      display_name: "陳阿嬤",
+      patient_id: 1,
+      doctor_id: null
+    },
+    default_route: "/patient"
+  },
+  lin: {
+    account: {
+      id: 3,
+      username: "lin",
+      role: "patient",
+      display_name: "林先生",
+      patient_id: 2,
+      doctor_id: null
+    },
+    default_route: "/patient"
+  },
+  caregiver: {
+    account: {
+      id: 5,
+      username: "caregiver",
+      role: "caregiver",
+      display_name: "陳小美",
+      patient_id: null,
+      doctor_id: null
+    },
+    default_route: "/caregiver"
+  }
+};
 
 async function api(path, options = {}) {
   const response = await fetch(`${API_BASE_URL}${path}`, options);
@@ -120,10 +177,21 @@ function LoginView({ onLogin }) {
       });
       onLogin(data);
     } catch (loginError) {
+      const demoSession = password === "demo123" ? DEMO_SESSIONS[username.trim()] : null;
+      if (demoSession) {
+        onLogin(demoSession);
+        return;
+      }
       setError("帳號或密碼不正確");
     } finally {
       setBusy(false);
     }
+  }
+
+  function openDemoSession(demoUsername) {
+    setUsername(demoUsername);
+    setPassword("demo123");
+    onLogin(DEMO_SESSIONS[demoUsername]);
   }
 
   return (
@@ -150,6 +218,12 @@ function LoginView({ onLogin }) {
             Login
           </button>
         </form>
+        <div className="quick-login-grid">
+          <button onClick={() => openDemoSession("patient")}>Open Patient</button>
+          <button onClick={() => openDemoSession("doctor")}>Open Doctor</button>
+          <button onClick={() => openDemoSession("tcm")}>Open TCM</button>
+          <button onClick={() => openDemoSession("caregiver")}>Open Caregiver</button>
+        </div>
         <div className="demo-accounts">
           <span>Demo accounts</span>
           <button onClick={() => { setUsername("doctor"); setPassword("demo123"); }}>doctor / demo123</button>

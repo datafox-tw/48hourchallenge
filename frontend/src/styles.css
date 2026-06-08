@@ -49,6 +49,7 @@ button {
 }
 
 .login-form,
+.quick-login-grid,
 .demo-accounts {
   display: grid;
   gap: 12px;
@@ -76,6 +77,24 @@ button {
   margin-top: 18px;
   padding-top: 18px;
   border-top: 1px solid #e3e7e4;
+}
+
+.quick-login-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 16px;
+}
+
+.quick-login-grid button {
+  min-height: 42px;
+  cursor: pointer;
+  border-radius: 8px;
+  background: #183b3f;
+  color: #f7fbf8;
+  padding: 10px 12px;
+}
+
+.quick-login-grid button:hover {
+  background: #24535a;
 }
 
 .demo-accounts span {
