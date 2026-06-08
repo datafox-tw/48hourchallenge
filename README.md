@@ -4,6 +4,115 @@ MedBuddy 是一個慢性病照護 companion demo，展示病人端聊天/語音�
 
 此版本是 prototype，不是醫療器材，也不提供診斷、治療建議或藥物交互作用判斷。
 
+## Reviewer Quickstart
+
+This prototype runs locally without an OpenAI API key or GPU. The default `ASR_MODE=mock` path gives deterministic voice transcripts, seeded demo data, RAG/source-chip behavior, medication check-ins, doctor summaries, and caregiver views.
+
+Prerequisites:
+
+- Python 3.10+
+- Node.js 18+ and npm
+
+### 1. Clone and configure
+
+```bash
+git clone https://github.com/datafox-tw/48hourchallenge.git
+cd 48hourchallenge
+cp .env.example .env
+```
+
+For the easiest reviewer run, keep `.env` in mock mode:
+
+```bash
+ASR_MODE=mock
+TTS_MODE=cascade
+OPENAI_API_KEY=
+DATABASE_URL=sqlite:///./medbuddy.db
+```
+
+### 2. Start the backend
+
+From the repo root:
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r backend/requirements.txt
+ASR_MODE=mock .venv/bin/uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
+```
+
+Expected health check:
+
+```text
+http://127.0.0.1:8000/api/health
+```
+
+Expected response:
+
+```json
+{"status":"ok","asr_mode":"mock"}
+```
+
+Note: `http://127.0.0.1:8000/` returns `404` because the backend only exposes API routes. Use `/api/health`.
+
+### 3. Start the frontend
+
+Open a second terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev -- --host 127.0.0.1 --port 5173
+```
+
+Open:
+
+```text
+http://127.0.0.1:5173/
+```
+
+### 4. Demo accounts
+
+All passwords are:
+
+```text
+demo123
+```
+
+Recommended walkthrough:
+
+1. Patient: `patient / demo123`
+2. Western doctor: `doctor / demo123`
+3. TCM doctor: `tcm / demo123`
+4. Caregiver: `caregiver / demo123`
+
+### 5. Optional AI/voice configuration
+
+Mock mode is enough to verify the runnable prototype. To enable real OpenAI STT/TTS/chat:
+
+```bash
+OPENAI_API_KEY=...
+ASR_MODE=cascade
+TTS_MODE=cascade
+```
+
+To try local Breeze/faster-whisper ASR on a CUDA machine:
+
+```bash
+.venv/bin/python -m pip install faster-whisper
+ASR_MODE=cascade
+BREEZE_DEVICE=cuda
+BREEZE_COMPUTE_TYPE=float16
+```
+
+Taigi/Hokkien ASR option:
+
+```bash
+TAIGI_BREEZE_MODEL_NAME=shooding/taiwan-breeze-asr-26
+BREEZE_LANGUAGE=zh
+```
+
+If any AI provider fails, the cascade falls back so the demo remains usable.
+
 ## 功能總覽
 
 - 病人端單一入口：文字聊天、語音輸入、用藥提醒、服藥回報、備註紀錄。
