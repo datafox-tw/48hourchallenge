@@ -1,0 +1,27 @@
+.env
+.venv
+.codex
+.agents
+memory.md
+quickstart_ssh_mac.txt
+
+# Local databases and generated demo state
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / frontend
+node_modules/
+dist/
+.vite/
+
+# OS/editor noise
+.DS_Store
+*.swp
